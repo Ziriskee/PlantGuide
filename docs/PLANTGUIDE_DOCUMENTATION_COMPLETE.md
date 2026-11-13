@@ -179,9 +179,11 @@ Required on every plant: `slug`, `name`, `latin`, `family`, `category`,
 `benefits`, `cautions`, `companions`, `avoid`, `traditional` (object or
 `null`), `reviewedAt` (ISO date `YYYY-MM-DD`).
 
-`Pairing.plant` is a display label. Planned: when it exactly matches another
-plant's `name`, the plant page will link it. Compound labels stay plain text.
-Not built yet.
+`Pairing.plant` is a display label. When it exactly matches another plant's
+`name` (case-insensitive), the plant page links it. Compound labels stay
+plain text. Records with a display name that differs from the entry name
+(for example "Basil" vs "Sweet basil") stay plain text by design; renaming
+the label lights the link up.
 
 Optional fields (media + Nigerian layer):
 - `images?: PlantImage[]` — ordered gallery; `images[0]` is the lead image on cards and pages.
@@ -329,7 +331,6 @@ CI runs validate, typecheck, and build on every pull request.
 | More plants in reviewed batches of five|Next candidates: cocoyam, tiger nut, locust bean, dawadawa, zobo|
 | `/about`, `/corrections`, `/learn` routes|Planned. An earlier revision of this doc marked them Built; they are not|
 | CI (validator, typecheck, build on PRs)|Planned. No `.github/` directory yet|
-| Companion labels linking to plant pages|Data supports it; the render is plain text today|
 | Variety rendering on plant pages|Variety data exists in the records; pages do not show it|
 | Image weight|`fluted-pumpkin/1.jpg` is 4.6 MB and `rosemary/1.jpg` 540 KB; both need compression|
 | Source chips for further JSON crops|Only when a validated JSON record exists|

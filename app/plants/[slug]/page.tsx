@@ -40,6 +40,44 @@ function factLabel(key: string): string {
   return key.charAt(0).toUpperCase() + key.slice(1);
 }
 
+/*
+ * Companion labels are display text, but many are simply another plant's
+ * name ("Tomato", "Basil"). When one exactly matches an entry, the title
+ * links to that page; compound labels ("French marigold") stay plain text.
+ * The completeness gate guarantees unique names, so the map is unambiguous.
+ */
+const plantSlugByName = new Map(
+  plants.map((plant) => [plant.name.toLowerCase(), plant.slug]),
+);
+
+function companionHref(label: string): string | null {
+  const slug = plantSlugByName.get(label.trim().toLowerCase());
+  return slug ? `/plants/${slug}` : null;
+}
+
+function PairingTitle({ label }: { label: string }) {
+  const href = companionHref(label);
+
+  if (!href) {
+    return (
+      <h3 className="font-display text-xl leading-tight tracking-[-0.015em] text-ink">
+        {label}
+      </h3>
+    );
+  }
+
+  return (
+    <h3 className="font-display text-xl leading-tight tracking-[-0.015em]">
+      <Link
+        href={href}
+        className="link-grow inline-block pb-0.5 text-ink transition-colors duration-500 ease-editorial hover:text-moss-soft"
+      >
+        {label}
+      </Link>
+    </h3>
+  );
+}
+
 export default async function PlantPage({ params }: PlantPageProps) {
   const plant = getPlant(await resolveSlug(params));
 
@@ -281,9 +319,7 @@ export default async function PlantPage({ params }: PlantPageProps) {
                     className="rounded-[1.75rem] bg-ink/[0.035] p-1.5 ring-1 ring-hairline"
                   >
                     <div className="h-full rounded-[calc(1.75rem-0.375rem)] bg-paper-raised p-6">
-                      <h3 className="font-display text-xl leading-tight tracking-[-0.015em] text-ink">
-                        {pairing.plant}
-                      </h3>
+                      <PairingTitle label={pairing.plant} />
                       <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
                         {pairing.why}
                       </p>
@@ -308,9 +344,7 @@ export default async function PlantPage({ params }: PlantPageProps) {
                     className="rounded-[1.75rem] bg-clay/[0.06] p-1.5 ring-1 ring-clay/25"
                   >
                     <div className="h-full rounded-[calc(1.75rem-0.375rem)] bg-paper-raised p-6">
-                      <h3 className="font-display text-xl leading-tight tracking-[-0.015em] text-ink">
-                        {pairing.plant}
-                      </h3>
+                      <PairingTitle label={pairing.plant} />
                       <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
                         {pairing.why}
                       </p>
