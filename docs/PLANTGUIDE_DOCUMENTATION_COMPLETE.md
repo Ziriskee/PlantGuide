@@ -94,7 +94,7 @@ switchable to light from the navbar, and written so a beginner can follow it.
 | `lib/states/`|Nigerian states dataset (36 + FCT), agro zones, lookup helpers|
 | `lib/categories.ts`|Plant categories and legacy-category mapping|
 | `lib/random.ts`|Date-seeded shuffle for the hero pager|
-| `public/images/plants/<slug>/`|Local JPG galleries, 6 per plant. Target ≤200 KB per file; outliers flagged in Pending Items|
+| `public/images/plants/<slug>/`|Local JPG galleries, 6 per plant. Target ≤200 KB per file; leads may run a little over|
 | `app/error.tsx, app/not-found.tsx`|Route error and 404 states|
 | `data/crops/` | Editor JSON; `validate_crops.py` is the gate |
 | `scripts/` | Python validation and HTML generation |
@@ -331,7 +331,7 @@ CI runs validate, typecheck, and build on every pull request.
 | More plants in reviewed batches of five|Next candidates: cocoyam, tiger nut, locust bean, dawadawa, zobo|
 | `/about`, `/corrections`, `/learn` routes|Planned. An earlier revision of this doc marked them Built; they are not|
 | Variety rendering on plant pages|Variety data exists in the records; pages do not show it|
-| Image weight|`fluted-pumpkin/1.jpg` is 4.6 MB and `rosemary/1.jpg` 540 KB; both need compression|
+| Image weight|Fluted-pumpkin and rosemary leads compressed (4.6 MB → 387 KB; AVIF mislabel → 301 KB real JPEG). Remaining files sit near or under the 200 KB target|
 | Source chips for further JSON crops|Only when a validated JSON record exists|
 | URL-scheme hardening in the validator|Reject javascript:, data:, file:|
 | Python unit tests for the validator|Later|
