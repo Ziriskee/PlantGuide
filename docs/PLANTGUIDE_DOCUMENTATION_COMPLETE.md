@@ -1,7 +1,7 @@
 # Plantguide Project Documentation — Complete
 
 Last updated: 2026-11-13
-Status: Active development — 29 plants, 9 categories, 37 state pages. This revision realigns the doc with what is actually built.
+Status: Active development — 33 plants, 9 categories, 37 state pages. This revision realigns the doc with what is actually built.
 
 This is the product specification. The skill stack for building and reviewing
 code lives in `docs/CODE_BUILDER.md`. Editorial claim rules live in
@@ -326,7 +326,7 @@ CI runs validate, typecheck, and build on every pull request.
 
 | Item|Notes|
 | ---|---|
-| More plants in reviewed batches of five|Next candidates: cocoyam, tiger nut, locust bean, dawadawa, zobo|
+| More plants in reviewed batches|Done this batch: cocoyam, tiger nut, African locust bean (dawadawa/iru recorded as one entry with the tree), Roselle (Zobo). Next candidates: moringa, acha (fonio), sesame (beniseed), groundnut|
 | Image weight|Fluted-pumpkin and rosemary leads compressed (4.6 MB → 387 KB; AVIF mislabel → 301 KB real JPEG). Remaining files sit near or under the 200 KB target|
 | URL-scheme hardening in the validator|Reject javascript:, data:, file:|
 | Python unit tests for the validator|Later|
@@ -338,6 +338,8 @@ Done and no longer pending: theme toggle in the navbar, `/plants`,
 `/plants/[slug]`, plain-language pass (all initial plants), `/states` +
 `/states/[slug]`,
 state chips on plant pages, variety rendering on plant pages, category grouping + filters,
+climate filter chips on `/plants`,
+plant batch: cocoyam, tiger nut, African locust bean (dawadawa/iru as one merged entry), Roselle (Zobo),
 `/about` (with contact block awaiting details),
 sitemap.xml and a generated Open Graph card (`app/opengraph-image.tsx`; `NEXT_PUBLIC_SITE_URL` must be set at deploy),
 alt-text fallback on every image (record `alt` or plant-name default),
@@ -383,4 +385,4 @@ Nigerian kitchen staples batch (waterleaf, scent leaf, garden egg, plantain, bit
 |---|---|---|
 | Crop JSON exists only for ugu|Source chips appear nowhere on the site; the JSON is an editorial layer, validated by CI|Add JSON records only when real sources exist; they are never read by the site|
 | State planting windows are indicative|Sowing dates drift year to year|Pages already say to check the current NiMet forecast. The NiMet/FAO/NAERLS attribution now states plainly that the summaries are not independently verified; upgrade to sourced records per state only when the original documents are actually checked|
-| Index is 29 plants across 9 categories | Coverage is broad but depth per crop varies | Continue batches of 5 with honest variety/state data |
+| Index is 33 plants across 9 categories | Coverage is broad but depth per crop varies | Continue reviewed batches with honest variety/state data |

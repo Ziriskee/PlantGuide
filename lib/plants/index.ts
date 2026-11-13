@@ -5,6 +5,7 @@ import { basil } from "./basil";
 import { beetroot } from "./beetroot";
 import { bitterLeaf } from "./bitter-leaf";
 import { cassava } from "./cassava";
+import { cocoyam } from "./cocoyam";
 import { cowpea } from "./cowpea";
 import { cucumber } from "./cucumber";
 import { egusi } from "./egusi";
@@ -14,6 +15,7 @@ import { gardenEgg } from "./garden-egg";
 import { ginger } from "./ginger";
 import { irishPotato } from "./irish-potato";
 import { lavender } from "./lavender";
+import { locustBean } from "./locust-bean";
 import { maize } from "./maize";
 import { ogbono } from "./ogbono";
 import { okra } from "./okra";
@@ -25,11 +27,13 @@ import { scentLeaf } from "./scent-leaf";
 import { soybean } from "./soybean";
 import { spearmint } from "./spearmint";
 import { sweetPotato } from "./sweet-potato";
+import { tigerNut } from "./tiger-nut";
 import { tomato } from "./tomato";
 import { turmeric } from "./turmeric";
 import type { Plant } from "./types";
 import { waterleaf } from "./waterleaf";
 import { yam } from "./yam";
+import { zobo } from "./zobo";
 
 /**
  * Site order, not alphabetical. The hero now selects plants by stable slug,
@@ -65,6 +69,10 @@ export const plants: Plant[] = [
   gardenEgg,
   plantain,
   bitterLeaf,
+  cocoyam,
+  tigerNut,
+  locustBean,
+  zobo,
 ];
 
 export const featuredPlants = plants.filter((plant) => plant.featured);
