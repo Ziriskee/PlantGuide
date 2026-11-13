@@ -224,7 +224,51 @@ export default async function PlantPage({ params }: PlantPageProps) {
             </section>
           ) : null}
 
-          <section className="mt-16" aria-labelledby="growing">
+          {plant.varieties && plant.varieties.length > 0 ? (
+            <section className="mt-16" aria-labelledby="varieties">
+            <h2
+              id="varieties"
+              className="font-display text-3xl tracking-[-0.02em] text-ink"
+            >
+              Varieties you can plant
+            </h2>
+
+            <p className="mt-3 max-w-[70ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+              Named varieties carry who released them. Local names without an
+              institutional release are labelled landraces rather than dressed
+              up as registered varieties.
+            </p>
+
+            <ul className="mt-8 grid gap-4 md:grid-cols-2">
+              {plant.varieties.map((variety) => (
+                <li key={variety.name}>
+                  <article className="h-full rounded-[1.75rem] bg-ink/[0.035] p-1.5 ring-1 ring-hairline">
+                    <div className="flex h-full flex-col rounded-[calc(1.75rem-0.375rem)] bg-paper-raised p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                        <h3 className="font-display text-xl leading-tight tracking-[-0.015em] text-ink">
+                          {variety.name}
+                        </h3>
+                        <p className="text-[0.625rem] uppercase tracking-[0.18em] text-moss">
+                          {variety.type}
+                        </p>
+                      </div>
+
+                      <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
+                        {variety.description}
+                      </p>
+
+                      <p className="mt-auto pt-4 text-[0.8125rem] text-ink-faint">
+                        Source: {variety.source}
+                      </p>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <section className="mt-16" aria-labelledby="growing">
             <h2
               id="growing"
               className="font-display text-3xl tracking-[-0.02em] text-ink"

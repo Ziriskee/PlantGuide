@@ -310,7 +310,7 @@ CI runs validate, typecheck, and build on every pull request.
 | Ugu overlay | Pending. No source chips anywhere until `lib/sourcing/` exists |
 | /states|37 cards grouped in six zones|
 | /states/[slug]|Climate, soil, planting window, water + crops that grow there|
-| Plant varieties|Pending. Variety data exists in the records; the plant page does not render it yet |
+| Plant varieties|NASC-released / Landrace / Introduced label beside the name, description below, Source line under it. Section hidden entirely when a plant has no varieties |
 | Plant with no Nigerian coverage|Honest note, no empty chip row (e.g. lavender)|
 | Plant images|Skeleton while loading; error card with retry on failure|
 | Hero pager|Rotates through the full index; pauses on hover; static under reduced motion|
@@ -326,7 +326,6 @@ CI runs validate, typecheck, and build on every pull request.
 | Item|Notes|
 | ---|---|
 | More plants in reviewed batches of five|Next candidates: cocoyam, tiger nut, locust bean, dawadawa, zobo|
-| Variety rendering on plant pages|Variety data exists in the records; pages do not show it|
 | Image weight|Fluted-pumpkin and rosemary leads compressed (4.6 MB → 387 KB; AVIF mislabel → 301 KB real JPEG). Remaining files sit near or under the 200 KB target|
 | Source chips for further JSON crops|Only when a validated JSON record exists|
 | URL-scheme hardening in the validator|Reject javascript:, data:, file:|
@@ -338,7 +337,7 @@ CI runs validate, typecheck, and build on every pull request.
 Done and no longer pending: theme toggle in the navbar, `/plants`,
 `/plants/[slug]`, plain-language pass (all initial plants), `/states` +
 `/states/[slug]`,
-state chips on plant pages, category grouping + filters,
+state chips on plant pages, variety rendering on plant pages, category grouping + filters,
 `/about` (with contact block awaiting details),
 CI (`.github/workflows/ci.yml`: validate, typecheck, build),
 single search surface on `/plants`, hero crossfade pager from the full index,
