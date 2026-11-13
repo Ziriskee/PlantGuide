@@ -151,7 +151,7 @@ export const peppers: Plant = {
       why: "Onions help repel some of the pests that attack peppers, and they share similar water and soil needs.",
     },
     {
-      plant: "Basil",
+      plant: "Sweet basil",
       why: "Basil is believed to improve the flavour of peppers and attracts beneficial insects that eat aphids.",
     },
   ],

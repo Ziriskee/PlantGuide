@@ -120,7 +120,7 @@ export const basil: Plant = {
       why: "The classic pairing, and a practical one: both want full sun and steady water, and basil fills the shaded gap between tomato stems where weeds would otherwise grow.",
     },
     {
-      plant: "Pepper",
+      plant: "Peppers",
       why: "Same heat and water needs, and the low basil canopy keeps moisture in the soil around pepper roots without crowding them.",
     },
     {

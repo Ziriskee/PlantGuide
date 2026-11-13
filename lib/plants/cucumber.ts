@@ -145,8 +145,8 @@ export const cucumber: Plant = {
   ],
   avoid: [
     {
-      plant: "Potato",
-      why: "Potato and cucumber compete for the same nutrients and water. Planting them together shrinks both harvests.",
+      plant: "Irish potato",
+      why: "Irish potatoes and cucumbers compete for the same nutrients and water. Planting them together shrinks both harvests.",
     },
     {
       plant: "Strong-smelling herbs (sage, mint)",

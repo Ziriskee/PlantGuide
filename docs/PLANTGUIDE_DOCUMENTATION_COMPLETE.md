@@ -181,9 +181,9 @@ Required on every plant: `slug`, `name`, `latin`, `family`, `category`,
 
 `Pairing.plant` is a display label. When it exactly matches another plant's
 `name` (case-insensitive), the plant page links it. Compound labels stay
-plain text. Records with a display name that differs from the entry name
-(for example "Basil" vs "Sweet basil") stay plain text by design; renaming
-the label lights the link up.
+plain text. When writing new records, use the entry's exact name as the
+label (write "Sweet basil", not "Basil") so the link lights up; labels
+that rename a plant mid-sentence should be rewritten to match.
 
 Optional fields (media + Nigerian layer):
 - `images?: PlantImage[]` — ordered gallery; `images[0]` is the lead image on cards and pages.

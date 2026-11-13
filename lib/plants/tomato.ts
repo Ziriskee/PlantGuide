@@ -141,7 +141,7 @@ export const tomato: Plant = {
   ],
   companions: [
     {
-      plant: "Basil",
+      plant: "Sweet basil",
       why: "A widely repeated pairing. There is little evidence it actually deters pests, but the two want the same sun and water, and basil fills the gap between tomato stems usefully.",
     },
     {
@@ -155,7 +155,7 @@ export const tomato: Plant = {
   ],
   avoid: [
     {
-      plant: "Potato",
+      plant: "Irish potato",
       why: "Both are nightshades sharing late blight and the same soil-borne problems. Growing them together means one outbreak takes both crops.",
     },
     {

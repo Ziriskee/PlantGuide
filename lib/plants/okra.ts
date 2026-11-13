@@ -156,7 +156,7 @@ export const okra: Plant = {
       why: "Same heat, sun and water needs, and the three together form a canopy that holds humidity at a level they all tolerate while shading bare soil.",
     },
     {
-      plant: "Basil",
+      plant: "Sweet basil",
       why: "The low basil canopy covers the ground between okra stems and brings in the pollinators okra's large flowers depend on.",
     },
   ],
