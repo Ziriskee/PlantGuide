@@ -138,7 +138,7 @@ modules.
 | Plain language first | Write for a careful beginner. |
 | One canonical reader source | `lib/plants/index.ts` only. |
 | Reviewed content | Each plant page shows its own review date. |
-| JSON is not a second site | Crop JSON feeds validation and a sourced overlay, not a parallel UI. |
+| JSON is not a second site | Crop JSON feeds the editorial process and CI validation; the site never reads it. |
 
 ---
 
@@ -198,15 +198,15 @@ Optional fields (media + Nigerian layer):
 | Layer | Path | Audience | Gate |
 |---|---|---|---|
 | Reader | `lib/plants/*.ts` | Site | TypeScript + completeness assert at import |
-| Editor | `data/crops/*.json` | Sourcing / CI | `scripts/validate_crops.py` |
+| Editor | `data/crops/*.json` | Editorial / CI | `scripts/validate_crops.py` |
 
 The site never reads `web/*.html`. Those files are the generated reference
 pages for the sourcing workflow.
 
-**Ugu pilot.** `data/crops/ugu.json` maps to slug `fluted-pumpkin`. A
-`lib/sourcing/` overlay — loading that JSON and showing source chips only on
-that plant page — is designed but **not built yet**. Do not invent source chips
-for plants that have no JSON record.
+**Ugu pilot.** `data/crops/ugu.json` maps to slug `fluted-pumpkin`. The site
+does not read `data/crops/` at runtime — the JSON records exist for the
+editorial process, and `scripts/validate_crops.py` is their only consumer.
+Do not invent source chips for plants that have no JSON record.
 
 Do not put naira figures, income, or yield promises from the JSON onto the
 site.
@@ -215,9 +215,8 @@ site.
 
 ## 11. Plant Page Content Rules
 
-Order: facts, how to grow, what it gives, cautions, good neighbours, bad
-neighbours, traditional use (if any), review line, sourced overlay (if any),
-report an error.
+Order: facts, varieties (if any), how to grow, what it gives, cautions, good
+neighbours, bad neighbours, traditional use (if any), review line.
 
 Traditional use must be labelled, visually separate, recorded practice, and
 explicitly not treatment advice.
@@ -290,8 +289,8 @@ CI runs validate, typecheck, and build on every pull request.
 1. Add `lib/plants/<slug>.ts` exporting a `Plant`.
 2. Register it in `lib/plants/index.ts`.
 3. If it is a sourced Nigerian crop, also add `data/crops/<id>.json` and keep
-   facts aligned. (The `lib/sourcing/` overlay that surfaces source chips is
-   not built yet.)
+   facts aligned. The site never reads the JSON; `validate_crops.py` is its
+   only consumer.
 4. Run typecheck, validator, and build.
 5. Check the plant page, search, companion links, and language.
 
@@ -310,7 +309,6 @@ CI runs validate, typecheck, and build on every pull request.
 | Invalid slug | 404 |
 | Traditional use | Only when present; not medical advice |
 | Completeness assert | Duplicate slug, empty required section, unmapped category, unresolvable state slug, or bad `reviewedAt` fails the build |
-| Ugu overlay | Pending. No source chips anywhere until `lib/sourcing/` exists |
 | /states|37 cards grouped in six zones|
 | /states/[slug]|Climate, soil, planting window, water + crops that grow there|
 | Plant varieties|NASC-released / Landrace / Introduced label beside the name, description below, Source line under it. Section hidden entirely when a plant has no varieties |
@@ -330,7 +328,6 @@ CI runs validate, typecheck, and build on every pull request.
 | ---|---|
 | More plants in reviewed batches of five|Next candidates: cocoyam, tiger nut, locust bean, dawadawa, zobo|
 | Image weight|Fluted-pumpkin and rosemary leads compressed (4.6 MB → 387 KB; AVIF mislabel → 301 KB real JPEG). Remaining files sit near or under the 200 KB target|
-| Source chips for further JSON crops|Only when a validated JSON record exists|
 | URL-scheme hardening in the validator|Reject javascript:, data:, file:|
 | Python unit tests for the validator|Later|
 | Per-route Open Graph images|Root card covers every route; per-plant cards are later|
@@ -384,6 +381,6 @@ Nigerian kitchen staples batch (waterleaf, scent leaf, garden egg, plantain, bit
 
 | Issue | Impact | Fix direction |
 |---|---|---|
-| Seven plants have no JSON provenance|No source chips, by design|Add JSON only when sources exist|
-| State planting windows are indicative|Sowing dates drift year to year|Pages already say to check the current NiMet forecast. The NiMet/FAO/NAERLS attribution now states plainly that the summaries are not independently verified; replace with sourced records per state when the sourcing layer returns|
+| Crop JSON exists only for ugu|Source chips appear nowhere on the site; the JSON is an editorial layer, validated by CI|Add JSON records only when real sources exist; they are never read by the site|
+| State planting windows are indicative|Sowing dates drift year to year|Pages already say to check the current NiMet forecast. The NiMet/FAO/NAERLS attribution now states plainly that the summaries are not independently verified; upgrade to sourced records per state only when the original documents are actually checked|
 | Index is 29 plants across 9 categories | Coverage is broad but depth per crop varies | Continue batches of 5 with honest variety/state data |

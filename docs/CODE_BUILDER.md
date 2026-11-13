@@ -556,7 +556,7 @@ This file is the skill stack. Do not copy the product spec into this file.
 
 6. Do not use slugs to read files.
 7. Do not use slugs to build arbitrary filesystem paths.
-7a. Reader records live in `lib/plants/*.ts`. Crop JSON in `data/crops/` is the editor/provenance layer. Map JSON onto a reader slug through `lib/sourcing/`. Do not invent source chips for plants with no JSON record. Do not create `lib/plants.ts`.
+7a. Reader records live in `lib/plants/*.ts`. Crop JSON in `data/crops/` is the editor/provenance layer; the site never reads it, and `scripts/validate_crops.py` is its only consumer. Do not invent source chips for plants with no JSON record. Do not create `lib/plants.ts`.
 8. Search input must remain safe against XSS.
 9. React text interpolation should be preferred over `dangerouslySetInnerHTML`.
 10. Inline scripts should be minimized and reviewed carefully.
