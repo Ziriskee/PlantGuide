@@ -307,7 +307,7 @@ CI runs validate, typecheck, and build on every pull request.
 | Valid slug | Plant page |
 | Invalid slug | 404 |
 | Traditional use | Only when present; not medical advice |
-| Completeness assert | Pending. Planned: duplicate slug, empty required section, or bad `reviewedAt` fails the build |
+| Completeness assert | Duplicate slug, empty required section, unmapped category, unresolvable state slug, or bad `reviewedAt` fails the build |
 | Ugu overlay | Pending. No source chips anywhere until `lib/sourcing/` exists |
 | /states|37 cards grouped in six zones|
 | /states/[slug]|Climate, soil, planting window, water + crops that grow there|
@@ -329,7 +329,6 @@ CI runs validate, typecheck, and build on every pull request.
 | More plants in reviewed batches of five|Next candidates: cocoyam, tiger nut, locust bean, dawadawa, zobo|
 | `/about`, `/corrections`, `/learn` routes|Planned. An earlier revision of this doc marked them Built; they are not|
 | CI (validator, typecheck, build on PRs)|Planned. No `.github/` directory yet|
-| Completeness assert in `lib/plants/index.ts`|Duplicate slug, empty required section, bad `reviewedAt` should fail the build|
 | Companion labels linking to plant pages|Data supports it; the render is plain text today|
 | Variety rendering on plant pages|Variety data exists in the records; pages do not show it|
 | Image weight|`fluted-pumpkin/1.jpg` is 4.6 MB and `rosemary/1.jpg` 540 KB; both need compression|
