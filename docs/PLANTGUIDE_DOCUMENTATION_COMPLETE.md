@@ -159,7 +159,7 @@ modules.
 | Route | Purpose | Status |
 |---|---|---|
 | `/`|Landing: hero pager (daily seeded shuffle across the full index), index invite, coverage, combining, stance. Single search surface is /plants|Built|
-| `/plants` | Browse, search, category filters; climate matches via search text | Built |
+| `/plants` | Browse, search, category filters and climate filter chips (Tropical/Subtropical/Temperate/Mediterranean/Arid/Highland); climate matches via search text | Built |
 | `/plants/[slug]` | Plant page | Built |
 | `/states`|36 states + FCT grouped into six agro zones|Built|
 | `/states/[slug]`|State detail: climate, soil, planting window, water, crops|Built|

@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { featuredPlants, type Plant } from "@/lib/plants";
+import { type ClimateZone, type Plant } from "@/lib/plants";
 import {
   getCategorySlug,
   plantCategories,
@@ -22,6 +22,16 @@ type GuideSearchProps = {
   noun?: string;
 };
 
+/** Same order as the union in lib/plants/types.ts. */
+const climateZones: ClimateZone[] = [
+  "Tropical",
+  "Subtropical",
+  "Temperate",
+  "Mediterranean",
+  "Arid",
+  "Highland",
+];
+
 export function GuideSearch({
   plants,
   grouped = false,
@@ -30,6 +40,9 @@ export function GuideSearch({
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<
     "all" | PlantCategorySlug
+  >("all");
+  const [selectedClimate, setSelectedClimate] = useState<
+    "all" | ClimateZone
   >("all");
   const deferredQuery = useDeferredValue(query);
   const inputId = useId();
@@ -46,6 +59,11 @@ export function GuideSearch({
         getCategorySlug(plant.category) === selectedCategory;
 
       if (!matchesCategory) return false;
+
+      const matchesClimate =
+        selectedClimate === "all" || plant.zones.includes(selectedClimate);
+
+      if (!matchesClimate) return false;
       if (!needle) return true;
 
       return [
@@ -60,7 +78,7 @@ export function GuideSearch({
         .toLowerCase()
         .includes(needle);
     });
-  }, [plants, deferredQuery, selectedCategory]);
+  }, [plants, deferredQuery, selectedCategory, selectedClimate]);
 
   /**
    * Empty-state escapes derived from the live data, so they never repeat the
@@ -76,7 +94,8 @@ export function GuideSearch({
       .map((plant) => plant.name);
   }, [plants]);
 
-  const showGroups = grouped && !hasQuery && selectedCategory === "all";
+  const showGroups =
+    grouped && !hasQuery && selectedCategory === "all" && selectedClimate === "all";
 
   return (
     <div>
@@ -178,13 +197,54 @@ export function GuideSearch({
         ))}
       </div>
 
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <span className="text-[0.6875rem] uppercase tracking-[0.16em] text-ink-faint">
+          Climate
+        </span>
+
+        <button
+          type="button"
+          onClick={() => setSelectedClimate("all")}
+          aria-pressed={selectedClimate === "all"}
+          className={cn(
+            "rounded-full border px-3 py-1 text-[0.75rem] transition-colors duration-500 ease-editorial",
+            selectedClimate === "all"
+              ? "border-moss bg-moss text-paper"
+              : "border-hairline text-ink-soft hover:border-moss-soft hover:text-ink",
+          )}
+        >
+          All
+        </button>
+
+        {climateZones.map((zone) => (
+          <button
+            key={zone}
+            type="button"
+            onClick={() => setSelectedClimate(zone)}
+            aria-pressed={selectedClimate === zone}
+            className={cn(
+              "rounded-full border px-3 py-1 text-[0.75rem] transition-colors duration-500 ease-editorial",
+              selectedClimate === zone
+                ? "border-moss bg-moss text-paper"
+                : "border-hairline text-ink-soft hover:border-moss-soft hover:text-ink",
+            )}
+          >
+            {zone}
+          </button>
+        ))}
+      </div>
+
       <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <p aria-live="polite" className="text-[0.8125rem] text-ink-faint">
           {hasQuery
             ? `${results?.length} ${
                 results?.length === 1 ? "entry matches" : "entries match"
               } “${query.trim()}”`
-            : `${results?.length} ${noun} in the guide`}
+            : selectedCategory !== "all" || selectedClimate !== "all"
+              ? `${results?.length} ${
+                  results?.length === 1 ? "entry matches" : "entries match"
+                } the filters`
+              : `${results?.length} ${noun} in the guide`}
         </p>
       </div>
 
