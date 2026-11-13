@@ -19,25 +19,33 @@ npm run typecheck  # tsc --noEmit
 
 | Route | State |
 | --- | --- |
-| `/` | **Built.** Hero, searchable featured entries, what each plant page holds, the two kinds of "combining", editorial stance, footer. |
-| `/plants` | **Built.** Browse and filter the full index. |
-| `/plants/[slug]` | **Built.** The plant page itself. |
+| `/` | **Built.** Hero with a daily-shuffled plant pager, index invite, what each plant page holds, the two kinds of "combining", editorial stance, footer. Search lives on `/plants`. |
+| `/plants` | **Built.** Search, category filters, and grouped browse over the full index. |
+| `/plants/[slug]` | **Built.** The plant page itself: images, facts, Nigerian states, growing, benefits, cautions, neighbours, traditional use. |
+| `/states` | **Built.** 36 states + FCT, grouped by agro zone. |
+| `/states/[slug]` | **Built.** Climate, soil, planting window, water, and the crops recorded for that state. |
 | `/learn`, `/about` | Planned. |
 
-The landing page was approved as the first slice, so everything else is
-deliberately absent rather than stubbed. Search on the landing page filters featured entries from the canonical plant records in `lib/plants/`. The `/plants` route browses the full index, and
-`/plants/[slug]` renders each plant record.
+Search lives on `/plants` only — the landing page links to it instead of
+duplicating it. `/plants` searches and filters the full index from the
+canonical plant records in `lib/plants/`, and `/plants/[slug]` renders each
+plant record.
 
 ## Where things live
 
 | Path | Purpose |
 | --- | --- |
-| `app/` | Routes. `page.tsx` (landing), `layout.tsx` (fonts, metadata), `globals.css` (design tokens). |
+| `app/` | Routes. `page.tsx` (landing), `layout.tsx` (fonts, metadata, theme pre-paint), `globals.css` (design tokens). |
 | `components/` | One component per file; state kept in the few components that need it. |
-| `lib/plants/` | Canonical full plant records, types, and exports. |
-| `lib/cn.ts` | Class-name helper. |
-| `docs/adr/` | Architecture decision records. |
-| `data/`, `scripts/`, `web/`, `docs/` | The crop sourcing layer, described below. |
+| `lib/plants/` | Canonical full plant records, types, and exports. Never add `lib/plants.ts`. |
+| `lib/states/` | 36 Nigerian states + FCT: climate, soil, planting windows. |
+| `lib/categories.ts` | Plant categories and legacy-category mapping. |
+| `lib/cn.ts` | Class-name join used by components. |
+| `lib/random.ts` | Date-seeded shuffle for the hero pager. |
+| `public/images/plants/<slug>/` | Local JPG galleries, 6 per plant. |
+| `docs/PLANTGUIDE_DOCUMENTATION_COMPLETE.md` | The product specification. |
+| `docs/CODE_BUILDER.md` | The skill stack for building and reviewing code. |
+| `data/`, `scripts/` | The crop sourcing layer, described below. |
 
 ## The content rules that shape the UI
 
@@ -60,20 +68,19 @@ can be traced, challenged and corrected.
 
 | Path | Purpose |
 | --- | --- |
-| `docs/SOURCE-REGISTRY.md` | Vetted Nigerian and regional sources, tiered by what they are good for. |
-| `docs/EDITORIAL-STANDARD.md` | The rules a claim must pass before it goes on a page. |
-| `docs/FARMER-VOICE-PROTOCOL.md` | How to collect, verify, credit and pay farmers for tips. |
-| `docs/INTERVIEW-KIT.md` | Printable one-page interview and consent form. |
-| `docs/AUDIT.md` | What is wrong with the existing 112-crop dataset, with numbers. |
-| `docs/INTEGRATION.md` | How to move the live site from flat strings to sourced records. |
 | `data/schema/crop.schema.json` | Machine-checkable shape of a crop record. |
 | `data/crops/ugu.json` | A complete, fully cited reference record (fluted pumpkin). |
 | `data/corrections.json` | Public correction log, seeded with the ugu fixes. |
-| `scripts/audit_crops.py` | Re-runnable audit of the existing `crops.js`. |
-| `scripts/validate_crops.py` | Fails the build when a record lacks provenance or contains banned actives. |
+| `scripts/audit_crops.py` | Re-runnable audit of the existing `crops.js` mirror. |
+| `scripts/validate_crops.py` | Fails when a record lacks provenance or contains banned actives. |
 | `scripts/build_page.py` | Renders a crop JSON record as a static, self-contained page. |
-| `web/ugu.html` | The rendered reference page — open it to see the standard. |
 | `reports/audit.md`, `reports/audit.csv` | Current audit output. |
+
+The editorial process documents (`SOURCE-REGISTRY`, `EDITORIAL-STANDARD`,
+`FARMER-VOICE-PROTOCOL`, `INTERVIEW-KIT`, `AUDIT`, `INTEGRATION`) and the
+generated `web/` reference pages are described in older material but are not
+currently in the repo. Their rules still apply and are summarised above; the
+files themselves are pending restoration.
 
 ```powershell
 python scripts\audit_crops.py        # audit the existing dataset
@@ -97,7 +104,8 @@ plants, and did it survive a second season. That is what this layer enforces.
 The clearest proof that even trusted institutions need checking sits in NIHORT's
 own ugu guide: it still recommends Furadan (carbofuran) for nematodes. NAFDAC
 banned carbofuran outright in 2023. A site that copies "official" guides without
-checking the regulator would hand farmers a banned neurotoxin. See `docs/AUDIT.md`.
+checking the regulator would hand farmers a banned neurotoxin. The audit that
+documents this is summarised below; the full audit file is pending restoration.
 
 ## What "done" looks like for one crop
 
@@ -115,8 +123,7 @@ checking the regulator would hand farmers a banned neurotoxin. See `docs/AUDIT.m
 
 The current site has **112 crops and 916 numeric agronomic claims**, and **zero
 named sources**. It names no released variety and gives a yield figure for only
-four crops. The structure is good; the evidence layer is missing. Details and a
-crop-by-crop comparison in `docs/AUDIT.md`.
+four crops. The structure is good; the evidence layer is missing.
 
 No farmer quotes are included anywhere in this repo, because none have been
 collected under consent yet. Inventing them would defeat the purpose of the

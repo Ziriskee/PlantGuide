@@ -5,9 +5,9 @@ Two things live in this repo:
 1. **The plant guide site** — a Next.js app (TSX, Tailwind v4, App Router) at the
    repo root. `app/` holds routes, `components/` holds UI, `lib/` holds data and
    types. This is the product.
-2. **The sourcing layer** — `data/`, `docs/`, `scripts/`, `web/`. Sourced
-   Nigerian crop records and the validator that guards them. `data/crops/*.json`
-   is the source of truth; `web/*.html` is generated output.
+2. **The sourcing layer** — `data/`, `scripts/`. Sourced Nigerian crop records
+   and the validator that guards them. `data/crops/*.json` is the source of
+   truth; the `web/*.html` reference pages are pending restoration.
 
 ## Commands
 
@@ -49,24 +49,35 @@ Regenerate `web/*.html` after editing a crop; never hand-edit the generated HTML
 
 ## What is where
 
-- `app/` — routes. `app/page.tsx` is the landing page; `app/layout.tsx` sets the
-  fonts, metadata and the paper background.
+- `app/` — routes: `app/page.tsx` (landing), `app/plants` + `app/plants/[slug]`
+  (search, index, plant pages), `app/states` + `app/states/[slug]` (Nigerian
+  states), `app/error.tsx`, `app/not-found.tsx`. `app/layout.tsx` sets fonts,
+  metadata, the dark-first theme pre-paint and the scroll reset.
 - `components/` — UI. One component per file, presentation split from state.
-- `lib/plants/` — canonical full plant records, types, and exports.
+- `lib/plants/` — canonical full plant records, types, and exports. Never add
+  `lib/plants.ts`; all imports resolve through `@/lib/plants`.
+- `lib/states/` — 36 Nigerian states + FCT: climate, soil, planting windows.
+- `lib/categories.ts` — plant categories and legacy-category mapping.
+- `lib/random.ts` — date-seeded shuffle for the hero pager.
 - `lib/cn.ts` — class-name join used by every component.
-- `public/` — static assets (currently empty; no images are used).
+- `public/images/plants/<slug>/` — local JPG galleries (6 per plant). Target
+  ≤200 KB per file; compress outliers before committing.
 - `data/crops/<id>.json` — one fully sourced crop record (only `ugu` so far).
 - `data/schema/crop.schema.json` — editor aid only. **`scripts/validate_crops.py`
   is the authoritative gate**; schema edits do not change validation behaviour.
 - `data/corrections.json` — public correction log. Record fixes here as well as
   in the crop; do not silently overwrite old claims.
-- `docs/EDITORIAL-STANDARD.md` — evidence grades, pesticide and money rules.
-- `docs/SOURCE-REGISTRY.md` — which institution is citable for what.
-- `docs/AUDIT.md` — what is wrong with the existing 112-crop dataset.
+- `docs/PLANTGUIDE_DOCUMENTATION_COMPLETE.md` — the product specification.
+- `docs/CODE_BUILDER.md` — the skill stack for building and reviewing code.
 - `reports/` — generated audit output.
 - `scripts/audit_crops.py` defaults to the HTTrack mirror at
   `C:\Users\HP\Documents\My_websites\GRO - Grow your own food\...\js\crops.js`.
   That mirror is the only copy of the old 112-crop data and is not in this repo.
+
+The editorial process documents (`EDITORIAL-STANDARD`, `SOURCE-REGISTRY`,
+`AUDIT`, `FARMER-VOICE-PROTOCOL`, `INTERVIEW-KIT`) are not currently in the
+repo; their rules are summarised here and in the README until they are
+restored.
 
 ## Non-negotiable record rules
 
@@ -89,7 +100,9 @@ Numeric provenance is skipped for the top-level `sources` and `review` blocks
 ## Editorial traps
 
 - **Never invent farmer quotes, names or outcomes.** No interview, no quote.
-  Use `docs/FARMER-VOICE-PROTOCOL.md` and `docs/INTERVIEW-KIT.md`.
+  The farmer-voice protocol and interview kit are pending restoration; until
+  they are back, the rule is simply: nothing attributed to a farmer without
+  name/pseudonym, state, date and recorded consent.
 - **Do not copy institute pesticide sections verbatim.** NIHORT's ugu guide
   recommends carbofuran; NAFDAC banned it in 2023. Cite the institute for
   agronomy and NAFDAC for what is legal.
@@ -106,8 +119,9 @@ Numeric provenance is skipped for the top-level `sources` and `review` blocks
   raises `UnicodeEncodeError`. Write UTF-8 to files; avoid printing crop prose.
 - Some source/PDF filenames contain em dashes or odd characters; resolve them
   with `glob` in Python instead of typing the path.
-- `web/ugu.html` is self-contained on purpose: `fetch()` fails from `file://`,
-  so the page does not load JSON at runtime.
+- The generated `web/*.html` reference pages are pending restoration. When they
+  return: they are self-contained on purpose, because `fetch()` fails from
+  `file://`, so they never load JSON at runtime.
 
 ## Adding a crop
 

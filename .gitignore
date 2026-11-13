@@ -16,5 +16,4 @@ Thumbs.db
 
 # general 
 *.log
-docs/*
 .opencode/*
