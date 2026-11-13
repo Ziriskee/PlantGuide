@@ -384,5 +384,5 @@ Nigerian kitchen staples batch (waterleaf, scent leaf, garden egg, plantain, bit
 | Issue | Impact | Fix direction |
 |---|---|---|
 | Seven plants have no JSON provenance|No source chips, by design|Add JSON only when sources exist|
-| State planting windows are indicative|Sowing dates drift year to year|Pages already say to check the current NiMet forecast|
+| State planting windows are indicative|Sowing dates drift year to year|Pages already say to check the current NiMet forecast. The NiMet/FAO/NAERLS attribution now states plainly that the summaries are not independently verified; replace with sourced records per state when the sourcing layer returns|
 | Index is 29 plants across 9 categories | Coverage is broad but depth per crop varies | Continue batches of 5 with honest variety/state data |

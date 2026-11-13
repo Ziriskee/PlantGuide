@@ -73,10 +73,11 @@ export default function StatesPage() {
           </div>
 
           <p className="mt-16 border-t border-hairline pt-6 text-[0.8125rem] leading-relaxed text-ink-faint">
-            Climate and soil notes from NiMet Seasonal Climate Prediction, FAO
-            soil maps of Nigeria, and NAERLS extension bulletins. Planting
-            windows are indicative; always check the current NiMet forecast
-            before sowing.
+            These notes were compiled from public material published on the
+            NiMet, FAO and NAERLS platforms. The summaries have not been
+            independently checked against the original documents. Planting
+            windows are indicative; always check the current NiMet seasonal
+            forecast before sowing.
           </p>
 
           <p className="mt-4 text-[0.8125rem] text-ink-faint">

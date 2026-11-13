@@ -121,9 +121,11 @@ export default async function StatePage({ params }: Props) {
           </section>
 
           <p className="mt-16 border-t border-hairline pt-6 text-[0.8125rem] leading-relaxed text-ink-faint">
-            Climate notes from NiMet 2026 Seasonal Climate Prediction. Soil from
-            FAO soil maps of Nigeria. Planting windows are indicative — check
-            the current NiMet forecast before sowing.
+            Compiled from public material published on the NiMet, FAO and
+            NAERLS platforms; the summaries have not been independently
+            checked against the original documents. Planting windows are
+            indicative — check the current NiMet seasonal forecast before
+            sowing.
           </p>
         </div>
       </main>
