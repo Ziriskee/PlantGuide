@@ -128,6 +128,7 @@ export default async function PlantPage({ params }: PlantPageProps) {
             {leadImage ? (
               <PlantImage
                 image={leadImage}
+                fallbackAlt={`${plant.name} (${plant.latin})`}
                 loading="eager"
                 priority
                 sizes="(max-width: 1024px) 100vw, 45vw"
@@ -159,6 +160,7 @@ export default async function PlantPage({ params }: PlantPageProps) {
                   <li key={image.src}>
                     <PlantImage
                       image={image}
+                      fallbackAlt={`${plant.name} (${plant.latin})`}
                       loading="eager"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="aspect-[4/3] rounded-[1.5rem] ring-1 ring-hairline"

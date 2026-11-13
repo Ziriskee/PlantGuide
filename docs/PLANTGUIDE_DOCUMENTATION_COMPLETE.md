@@ -186,7 +186,7 @@ label (write "Sweet basil", not "Basil") so the link lights up; labels
 that rename a plant mid-sentence should be rewritten to match.
 
 Optional fields (media + Nigerian layer):
-- `images?: PlantImage[]` — ordered gallery; `images[0]` is the lead image on cards and pages.
+- `images?: PlantImage[]` — ordered gallery; `images[0]` is the lead image on cards and pages. Each image may carry `alt`; when it does not, the UI falls back to `"<Plant name> (<Latin>)"`, so no image ships unlabelled and editors can add specific descriptions per photo later.
 - `states?: string[]` — state slugs recording the crop as reliably growable.
 - `varieties?: PlantVariety[]` — named varieties, typed `NASC-released` / `Landrace` / `Introduced`, each with a source. No invented names.
 - `nigeriaNote?: string` — one honest line on where the plant fits in Nigeria. Plants with no Nigerian coverage say so instead of padding.
@@ -315,7 +315,7 @@ CI runs validate, typecheck, and build on every pull request.
 | /states/[slug]|Climate, soil, planting window, water + crops that grow there|
 | Plant varieties|NASC-released / Landrace / Introduced label beside the name, description below, Source line under it. Section hidden entirely when a plant has no varieties |
 | Plant with no Nigerian coverage|Honest note, no empty chip row (e.g. lavender)|
-| Plant images|Skeleton while loading; error card with retry on failure|
+| Plant images|Skeleton while loading; error card with retry on failure; every image has alt text (record `alt`, or the plant-name fallback) |
 | Hero pager|Rotates through the full index; pauses on hover; static under reduced motion|
 | Inline SVG grep|Get-ChildItem -Recurse -Include *.tsx app,components \| Select-String "<svg"  returns zero|
 | CI | Validator, typecheck, build |
@@ -343,6 +343,7 @@ Done and no longer pending: theme toggle in the navbar, `/plants`,
 state chips on plant pages, variety rendering on plant pages, category grouping + filters,
 `/about` (with contact block awaiting details),
 sitemap.xml and a generated Open Graph card (`app/opengraph-image.tsx`; `NEXT_PUBLIC_SITE_URL` must be set at deploy),
+alt-text fallback on every image (record `alt` or plant-name default),
 CI (`.github/workflows/ci.yml`: validate, typecheck, build),
 single search surface on `/plants`, hero crossfade pager from the full index,
 local plant images with loading/error states, lucide-react icon migration

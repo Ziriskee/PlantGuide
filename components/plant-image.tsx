@@ -7,6 +7,13 @@ import { cn } from "@/lib/cn";
 
 type PlantImageProps = {
   image: PlantImageRecord;
+  /**
+   * Alt text used when the record has none. Callers pass a factual line
+   * naming the plant; a record may override with a more specific
+   * description. The default is deliberately honest: the galleries are
+   * defined as photographs of that plant, nothing more specific is claimed.
+   */
+  fallbackAlt: string;
   /** Wrapper classes: aspect ratio, rounding, ring. */
   className?: string;
   /** "eager" for the lead image, "lazy" for all others. */
@@ -23,6 +30,7 @@ type PlantImageProps = {
  */
 export function PlantImage({
   image,
+  fallbackAlt,
   className,
   loading,
   sizes,
@@ -63,7 +71,7 @@ export function PlantImage({
 
           <Image
             src={attempt > 0 ? `${image.src}?retry=${attempt}` : image.src}
-            alt={image.alt || ""}
+            alt={image.alt || fallbackAlt}
             fill
             loading="eager"
             sizes={sizes}
