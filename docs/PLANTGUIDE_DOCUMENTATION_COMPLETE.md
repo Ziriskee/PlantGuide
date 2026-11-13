@@ -159,12 +159,9 @@ modules.
 | `/`|Landing: hero pager (daily seeded shuffle across the full index), index invite, coverage, combining, stance. Single search surface is /plants|Built|
 | `/plants` | Browse, search, category filters; climate matches via search text | Built |
 | `/plants/[slug]` | Plant page | Built |
-| `/about` | How it is written; medical boundary; sourcing | Planned |
-| `/corrections` | Public correction log and how to report an error | Planned |
-| `/learn`|How to read a plant page|Planned|
 | `/states`|36 states + FCT grouped into six agro zones|Built|
 | `/states/[slug]`|State detail: climate, soil, planting window, water, crops|Built|
-| `/learn/words`|Deferred. Explain terms inline first.|Later|
+| `/about`|What the guide is, how entries are written, honest source note, contact block|Built|
 
 Unknown slugs call `notFound()`. Slugs are never used to read files.
 
@@ -329,7 +326,6 @@ CI runs validate, typecheck, and build on every pull request.
 | Item|Notes|
 | ---|---|
 | More plants in reviewed batches of five|Next candidates: cocoyam, tiger nut, locust bean, dawadawa, zobo|
-| `/about`, `/corrections`, `/learn` routes|Planned. An earlier revision of this doc marked them Built; they are not|
 | Variety rendering on plant pages|Variety data exists in the records; pages do not show it|
 | Image weight|Fluted-pumpkin and rosemary leads compressed (4.6 MB → 387 KB; AVIF mislabel → 301 KB real JPEG). Remaining files sit near or under the 200 KB target|
 | Source chips for further JSON crops|Only when a validated JSON record exists|
@@ -343,6 +339,7 @@ Done and no longer pending: theme toggle in the navbar, `/plants`,
 `/plants/[slug]`, plain-language pass (all initial plants), `/states` +
 `/states/[slug]`,
 state chips on plant pages, category grouping + filters,
+`/about` (with contact block awaiting details),
 CI (`.github/workflows/ci.yml`: validate, typecheck, build),
 single search surface on `/plants`, hero crossfade pager from the full index,
 local plant images with loading/error states, lucide-react icon migration

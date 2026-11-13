@@ -11,6 +11,7 @@ const links = [
   { href: "/states", label: "Nigerian states" },
   { href: "/#covers", label: "What's on a page" },
   { href: "/#stance", label: "How it's written" },
+  { href: "/about", label: "About" },
 ];
 
 const FOCUSABLE = 'a[href], button:not([disabled])';

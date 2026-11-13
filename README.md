@@ -24,7 +24,7 @@ npm run typecheck  # tsc --noEmit
 | `/plants/[slug]` | **Built.** The plant page itself: images, facts, Nigerian states, growing, benefits, cautions, neighbours, traditional use. |
 | `/states` | **Built.** 36 states + FCT, grouped by agro zone. |
 | `/states/[slug]` | **Built.** Climate, soil, planting window, water, and the crops recorded for that state. |
-| `/learn`, `/about` | Planned. |
+| `/about` | **Built.** What the guide is, how entries are written, where the information comes from, contact. |
 
 Search lives on `/plants` only — the landing page links to it instead of
 duplicating it. `/plants` searches and filters the full index from the
