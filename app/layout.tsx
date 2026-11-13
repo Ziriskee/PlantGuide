@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { ScrollReset } from "@/components/scroll-reset";
+import { siteUrl } from "@/lib/site";
 
 const display = Fraunces({
   subsets: ["latin"],
@@ -16,12 +17,26 @@ const body = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Plantguide — know the plant before you plant it",
     template: "%s · Plantguide",
   },
   description:
     "A working field guide to growing food and herbs in real conditions: what each plant needs, what it gives, what goes wrong, and which neighbours help or harm it.",
+  openGraph: {
+    type: "website",
+    siteName: "Plantguide",
+    title: "Plantguide — know the plant before you plant it",
+    description:
+      "A working field guide to growing food and herbs in real conditions: what each plant needs, what it gives, what goes wrong, and which neighbours help or harm it.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Plantguide — know the plant before you plant it",
+    description:
+      "A working field guide to growing food and herbs in real conditions: what each plant needs, what it gives, what goes wrong, and which neighbours help or harm it.",
+  },
 };
 
 /**

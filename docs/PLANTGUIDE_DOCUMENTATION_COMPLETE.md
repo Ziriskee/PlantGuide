@@ -94,6 +94,8 @@ switchable to light from the navbar, and written so a beginner can follow it.
 | `lib/states/`|Nigerian states dataset (36 + FCT), agro zones, lookup helpers|
 | `lib/categories.ts`|Plant categories and legacy-category mapping|
 | `lib/random.ts`|Date-seeded shuffle for the hero pager|
+| `lib/site.ts`|Canonical site origin for metadata and the sitemap (`NEXT_PUBLIC_SITE_URL`)|
+| `app/sitemap.ts`, `app/opengraph-image.tsx`|Generated sitemap and shared social card|
 | `public/images/plants/<slug>/`|Local JPG galleries, 6 per plant. Target ≤200 KB per file; leads may run a little over|
 | `app/error.tsx, app/not-found.tsx`|Route error and 404 states|
 | `data/crops/` | Editor JSON; `validate_crops.py` is the gate |
@@ -162,6 +164,7 @@ modules.
 | `/states`|36 states + FCT grouped into six agro zones|Built|
 | `/states/[slug]`|State detail: climate, soil, planting window, water, crops|Built|
 | `/about`|What the guide is, how entries are written, honest source note, contact block|Built|
+| `/sitemap.xml`|All 71 routes; plant entries carry their review date as lastModified|Built|
 
 Unknown slugs call `notFound()`. Slugs are never used to read files.
 
@@ -330,7 +333,7 @@ CI runs validate, typecheck, and build on every pull request.
 | Source chips for further JSON crops|Only when a validated JSON record exists|
 | URL-scheme hardening in the validator|Reject javascript:, data:, file:|
 | Python unit tests for the validator|Later|
-| Sitemap and Open Graph|Later|
+| Per-route Open Graph images|Root card covers every route; per-plant cards are later|
 | Farmer interviews|Only with consent; never invent quotes|
 | GRO 112-crop migration|Batches of 10, worst-sourced first, after the pilot plants hold|
 | CDN migration for images|Trigger: >200 images or >50 MB in public/images|
@@ -339,6 +342,7 @@ Done and no longer pending: theme toggle in the navbar, `/plants`,
 `/states/[slug]`,
 state chips on plant pages, variety rendering on plant pages, category grouping + filters,
 `/about` (with contact block awaiting details),
+sitemap.xml and a generated Open Graph card (`app/opengraph-image.tsx`; `NEXT_PUBLIC_SITE_URL` must be set at deploy),
 CI (`.github/workflows/ci.yml`: validate, typecheck, build),
 single search surface on `/plants`, hero crossfade pager from the full index,
 local plant images with loading/error states, lucide-react icon migration
