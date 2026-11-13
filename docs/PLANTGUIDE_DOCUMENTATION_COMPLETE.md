@@ -330,7 +330,6 @@ CI runs validate, typecheck, and build on every pull request.
 | ---|---|
 | More plants in reviewed batches of five|Next candidates: cocoyam, tiger nut, locust bean, dawadawa, zobo|
 | `/about`, `/corrections`, `/learn` routes|Planned. An earlier revision of this doc marked them Built; they are not|
-| CI (validator, typecheck, build on PRs)|Planned. No `.github/` directory yet|
 | Variety rendering on plant pages|Variety data exists in the records; pages do not show it|
 | Image weight|`fluted-pumpkin/1.jpg` is 4.6 MB and `rosemary/1.jpg` 540 KB; both need compression|
 | Source chips for further JSON crops|Only when a validated JSON record exists|
@@ -344,6 +343,7 @@ Done and no longer pending: theme toggle in the navbar, `/plants`,
 `/plants/[slug]`, plain-language pass (all initial plants), `/states` +
 `/states/[slug]`,
 state chips on plant pages, category grouping + filters,
+CI (`.github/workflows/ci.yml`: validate, typecheck, build),
 single search surface on `/plants`, hero crossfade pager from the full index,
 local plant images with loading/error states, lucide-react icon migration
 (verified: zero inline SVGs), `app/error.tsx` + `app/not-found.tsx`,

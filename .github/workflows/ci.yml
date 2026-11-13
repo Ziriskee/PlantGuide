@@ -1,0 +1,52 @@
+# Plantguide CI.
+#
+# Two parallel jobs:
+#   validate — the Python provenance gate on data/crops (authoritative).
+#   site     — TypeScript gate and a full production build.
+#
+# Runs on every pull request and every push to main, so a broken plant
+# record or a type error can never merge unnoticed.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate crop records
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Stdlib only, no pip install — the validator must stay dependency-free.
+      - name: Run validate_crops.py
+        run: python scripts/validate_crops.py
+
+  site:
+    name: Typecheck and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
