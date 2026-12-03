@@ -26,7 +26,7 @@ export default function HomePage() {
         <section className="scroll-mt-32 py-20 md:py-20">
           <div className="mx-auto w-full max-w-[1340px] px-5 sm:px-8">
             <Reveal>
-              <div className="rounded-[2rem] bg-ink/[0.04] p-1.5 ring-1 ring-hairline">
+              <div className="rounded-4xl bg-ink/4 p-1.5 ring-1 ring-hairline">
                 <div className="flex flex-col gap-8 rounded-[calc(2rem-0.375rem)] bg-paper-raised p-8 md:flex-row md:items-center md:justify-between md:p-12">
                   <div className="max-w-[52ch]">
                     <p className="text-[0.625rem] uppercase tracking-[0.22em] text-clay">
