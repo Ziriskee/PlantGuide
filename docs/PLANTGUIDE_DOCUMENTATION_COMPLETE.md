@@ -1,14 +1,12 @@
 # Plantguide Project Documentation — Complete
-
-Last updated: 2026-11-13
-Status: Active development — 33 plants, 9 categories, 37 state pages. This revision realigns the doc with what is actually built.
+Last updated: 2026-12-03
+Status: Active development — 33 plants, 9 categories, Nigerian-first scope
 
 This is the product specification. The skill stack for building and reviewing
 code lives in `docs/CODE_BUILDER.md`. Editorial claim rules live in
 `docs/EDITORIAL-STANDARD.md`.
 
 ## Table of Contents
-
 1. [Executive Summary](#1-executive-summary)
 2. [Product Goals](#2-product-goals)
 3. [Tech Stack](#3-tech-stack)
@@ -18,23 +16,20 @@ code lives in `docs/CODE_BUILDER.md`. Editorial claim rules live in
 7. [Theme System](#7-theme-system)
 8. [Routes](#8-routes)
 9. [Plant Data Model](#9-plant-data-model)
-10. [Two Data Layers](#10-two-data-layers)
-11. [Plant Page Content Rules](#11-plant-page-content-rules)
-12. [Plain-Language Standard](#12-plain-language-standard)
-13. [Python Sourcing Layer](#13-python-sourcing-layer)
-14. [Design System](#14-design-system)
-15. [Accessibility](#15-accessibility)
-16. [Commands](#16-commands)
-17. [Adding More Plants Later](#17-adding-more-plants-later)
-18. [Testing and Verification](#18-testing-and-verification)
-19. [Pending Items](#19-pending-items)
-20. [Key Decisions Log](#20-key-decisions-log)
-21. [Known Issues](#21-known-issues)
+10. [Plant Page Content Rules](#10-plant-page-content-rules)
+11. [Plain-Language Standard](#11-plain-language-standard)
+12. [Design System](#12-design-system)
+13. [Accessibility](#13-accessibility)
+14. [Commands](#14-commands)
+15. [Adding More Plants](#15-adding-more-plants)
+16. [Testing and Verification](#16-testing-and-verification)
+17. [Pending Items](#17-pending-items)
+18. [Key Decisions Log](#18-key-decisions-log)
+19. [Known Issues](#19-known-issues)
+
 
 ---
-
 ## 1. Executive Summary
-
 Plantguide is a Next.js field guide for growing food and herbs in real
 conditions.
 
@@ -44,13 +39,13 @@ Each plant page explains how to grow it, what it gives, what can go wrong,
 which plants grow well beside it, which should not, and traditional use where
 recorded — labelled and never framed as treatment.
 
-The site is global. It must be easy to read, easy to trust, dark by default,
-switchable to light from the navbar, and written so a beginner can follow it.
+The site is Nigerian-first. It must be easy to read, easy to trust, dark by
+default, switchable to light from the navbar, and written so a beginner can
+follow it.
 
 ---
 
 ## 2. Product Goals
-
 | Goal | Meaning |
 |---|---|
 | Teach growing, not selling | No market prices, no income promises, no yield hype. |
@@ -59,74 +54,75 @@ switchable to light from the navbar, and written so a beginner can follow it.
 | Protect the reader | Traditional use is never medical advice. |
 | Use simple language | Explain or replace words that confuse beginners. |
 | Support future growth | New plants are data, not new page templates. |
+| Nigerian-first | Staples (ugu, ewedu, egusi, cassava, yam) sit beside tomato and maize. |
 
 ---
 
 ## 3. Tech Stack
-
 | Layer | Tool | Purpose |
 |---|---|---|
-| Frontend | Next.js App Router | Routes and pages |
-| UI | React + TSX | Components |
+| Frontend | Next.js 16 App Router | Routes and pages |
+| UI | React 19 + TSX | Components |
 | Styling | Tailwind v4 | Design tokens |
-| Reader data | TypeScript files in `lib/plants/` | Canonical plant pages |
-| Editor data | JSON in `data/crops/` | Sourced Nigerian crop records |
-| Validation | `scripts/validate_crops.py` | Provenance and safety gate |
-| CI | GitHub Actions | Validate, typecheck, build on every PR |
+| Plant data | TypeScript files in `lib/plants/` | Canonical reader records |
+| State data | TypeScript in `lib/states/` | 36 states + FCT |
+| Category data | TypeScript in `lib/categories.ts` | 9 categories + legacy map |
+| Validation | `assertPlants()` in `lib/plants/index.ts` | Completeness gate at import |
+| CI | GitHub Actions | Typecheck + build on every PR |
 
 ---
 
 ## 4. Project Folder Structure
-
 | Path | Purpose |
 |---|---|
 | `app/` | Routes and layouts |
-| `app/layout.tsx` | Fonts, metadata, theme pre-paint script |
-| `app/page.tsx` | Landing page |
-| `app/states/page.tsx` | Nigerian states index, grouped by agro zone |
-| `app/states/[slug]/page.tsx` | State detail: climate, soil, window, crops that grow there |
-| `app/plants/page.tsx` | Full index |
+| `app/layout.tsx` | Fonts, metadata, theme pre-paint script, scroll reset |
+| `app/page.tsx` | Landing: hero pager, coverage, combining, stance |
+| `app/about/page.tsx` | How the guide is written, variety labels, state-note limits |
+| `app/corrections/page.tsx` | Public correction log |
+| `app/learn/page.tsx` | How to read a plant page |
+| `app/plants/page.tsx` | Full index with search, category + climate filters |
 | `app/plants/[slug]/page.tsx` | Plant page |
-| `app/globals.css` | Design tokens |
+| `app/states/page.tsx` | 36 states + FCT grouped into six agro zones |
+| `app/states/[slug]/page.tsx` | State detail: climate, soil, window, water, crops |
+| `app/sitemap.ts` | Generated sitemap for all routes |
+| `app/error.tsx` | Route-level error boundary |
+| `app/not-found.tsx` | 404 page |
+| `app/globals.css` | Design tokens, theme, reveal, grain |
 | `components/` | UI, one component per file |
-| `lib/plants/` | Canonical reader records |
-| `lib/plants/index.ts` | Only plant export surface. Do not add `lib/plants.ts`. |
-| `lib/states/`|Nigerian states dataset (36 + FCT), agro zones, lookup helpers|
-| `lib/categories.ts`|Plant categories and legacy-category mapping|
-| `lib/random.ts`|Date-seeded shuffle for the hero pager|
-| `lib/site.ts`|Canonical site origin for metadata and the sitemap (`NEXT_PUBLIC_SITE_URL`)|
-| `app/sitemap.ts`, `app/opengraph-image.tsx`|Generated sitemap and shared social card|
-| `public/images/plants/<slug>/`|Local JPG galleries, 6 per plant. Target ≤200 KB per file; leads may run a little over|
-| `app/error.tsx, app/not-found.tsx`|Route error and 404 states|
-| `data/crops/` | Editor JSON; `validate_crops.py` is the gate |
-| `scripts/` | Python validation and HTML generation |
+| `components/scroll-reset.tsx` | Resets scroll to top on every route change |
+| `components/plant-image.tsx` | Image with skeleton + error states, centralised alt fallback |
+| `components/plant-state-chip.tsx` | State chip linking to `/states/[slug]` |
+| `lib/plants/` | Canonical plant records, one file per plant |
+| `lib/plants/index.ts` | Only plant export surface. Completeness gate runs here. |
+| `lib/plants/types.ts` | Plant, PlantImage, PlantVariety, Pairing types |
+| `lib/states/` | Nigerian states dataset, agro zones, lookup helpers |
+| `lib/categories.ts` | 9 categories + legacy category-to-slug map |
+| `lib/random.ts` | Date-seeded shuffle for the hero pager |
+| `lib/site.ts` | `siteUrl` constant for sitemap + OG |
+| `lib/cn.ts` | Class-name joiner |
+| `public/images/plants/<slug>/` | Local JPG galleries, 1–6 per plant |
 | `docs/` | Product, editorial, and skill documentation |
 
 ---
 
 ## 5. User Types
-
 ### Reader
-
 Find a plant, read growing steps without confusing words, see what can go
 wrong, see neighbours, switch theme, see when the page was reviewed, and
 report an error.
 
 ### Editor
-
 Add a TypeScript plant record, keep language plain, keep traditional use
-separate, set `reviewedAt`. For high-risk Nigerian crops, also maintain JSON
-in `data/crops/` and keep the reader record from drifting.
+separate, set `reviewedAt`.
 
 ### Developer
-
 Type safety through `lib/plants/index.ts`, CI on every PR, no duplicate plant
 modules.
 
 ---
 
 ## 6. Key Product Rules
-
 | Rule | Explanation |
 |---|---|
 | Dark mode is default | First visit is dark. |
@@ -138,12 +134,12 @@ modules.
 | Plain language first | Write for a careful beginner. |
 | One canonical reader source | `lib/plants/index.ts` only. |
 | Reviewed content | Each plant page shows its own review date. |
-| JSON is not a second site | Crop JSON feeds the editorial process and CI validation; the site never reads it. |
+| Scroll resets on navigation | Every route change starts at the top of the page. |
+| Images are src-only in records | Alt is generated centrally from the plant name. |
 
 ---
 
 ## 7. Theme System
-
 | Setting | Value |
 |---|---|
 | Default | Dark (`data-theme="dark"` on `<html>`) |
@@ -155,23 +151,24 @@ modules.
 ---
 
 ## 8. Routes
-
 | Route | Purpose | Status |
 |---|---|---|
-| `/`|Landing: hero pager (daily seeded shuffle across the full index), index invite, coverage, combining, stance. Single search surface is /plants|Built|
-| `/plants` | Browse, search, category filters and climate filter chips (Tropical/Subtropical/Temperate/Mediterranean/Arid/Highland); climate matches via search text | Built |
+| `/` | Landing: hero pager (daily seeded shuffle across the full index), index invite, coverage, combining, stance. Single search surface is `/plants` | Built |
+| `/plants` | Browse, search, category and climate filters | Built |
 | `/plants/[slug]` | Plant page | Built |
-| `/states`|36 states + FCT grouped into six agro zones|Built|
-| `/states/[slug]`|State detail: climate, soil, planting window, water, crops|Built|
-| `/about`|What the guide is, how entries are written, honest source note, contact block|Built|
-| `/sitemap.xml`|All 71 routes; plant entries carry their review date as lastModified|Built|
+| `/states` | 36 states + FCT grouped into six agro zones | Built |
+| `/states/[slug]` | State detail: climate, soil, planting window, water, crops | Built |
+| `/about` | How the guide is written, variety labels, state-note limits, who is behind it | Built |
+| `/corrections` | Public correction log and how to report an error | Built |
+| `/learn` | How to read a plant page | Built |
+| `/sitemap.xml` | Auto-generated sitemap of all routes | Built |
+| `/learn/words` | Deferred. Explain terms inline first. | Later |
 
 Unknown slugs call `notFound()`. Slugs are never used to read files.
 
 ---
 
 ## 9. Plant Data Model
-
 Reader records use the `Plant` type in `lib/plants/types.ts`.
 
 Required on every plant: `slug`, `name`, `latin`, `family`, `category`,
@@ -179,52 +176,50 @@ Required on every plant: `slug`, `name`, `latin`, `family`, `category`,
 `benefits`, `cautions`, `companions`, `avoid`, `traditional` (object or
 `null`), `reviewedAt` (ISO date `YYYY-MM-DD`).
 
-`Pairing.plant` is a display label. When it exactly matches another plant's
-`name` (case-insensitive), the plant page links it. Compound labels stay
-plain text. When writing new records, use the entry's exact name as the
-label (write "Sweet basil", not "Basil") so the link lights up; labels
-that rename a plant mid-sentence should be rewritten to match.
-
-Optional fields (media + Nigerian layer):
-- `images?: PlantImage[]` — ordered gallery; `images[0]` is the lead image on cards and pages. Each image may carry `alt`; when it does not, the UI falls back to `"<Plant name> (<Latin>)"`, so no image ships unlabelled and editors can add specific descriptions per photo later.
-- `states?: string[]` — state slugs recording the crop as reliably growable.
+Optional fields:
+- `images?: PlantImage[]` — ordered gallery; `images[0]` is the lead image on cards and pages. Shape is `{ src: string }` only; alt is generated centrally.
+- `states?: string[]` — Nigerian state slugs recording the crop as reliably growable.
 - `varieties?: PlantVariety[]` — named varieties, typed `NASC-released` / `Landrace` / `Introduced`, each with a source. No invented names.
 - `nigeriaNote?: string` — one honest line on where the plant fits in Nigeria. Plants with no Nigerian coverage say so instead of padding.
 
----
+`Pairing.plant` is a display label. If it exactly matches another plant's
+`name`, the plant page links it. Compound labels stay plain text.
 
-## 10. Two Data Layers
-
-| Layer | Path | Audience | Gate |
-|---|---|---|---|
-| Reader | `lib/plants/*.ts` | Site | TypeScript + completeness assert at import |
-| Editor | `data/crops/*.json` | Editorial / CI | `scripts/validate_crops.py` |
-
-The site never reads `web/*.html`. Those files are the generated reference
-pages for the sourcing workflow.
-
-**Ugu pilot.** `data/crops/ugu.json` maps to slug `fluted-pumpkin`. The site
-does not read `data/crops/` at runtime — the JSON records exist for the
-editorial process, and `scripts/validate_crops.py` is their only consumer.
-Do not invent source chips for plants that have no JSON record.
-
-Do not put naira figures, income, or yield promises from the JSON onto the
-site.
+### Completeness gate
+`assertPlants()` runs at import time in `lib/plants/index.ts`. It fails the
+build if any record has:
+- Missing or duplicate slug
+- Missing or duplicate name
+- Empty required field
+- Unknown category (not in the legacy map)
+- Unknown state slug
+- Invalid `reviewedAt` (not a real past ISO date)
+- Empty `growing`, `benefits`, `cautions`, `companions`, or `avoid`
+- Malformed `traditional` block
+- Malformed `varieties` entry (missing type or source)
+- Image `src` that does not start with `/`
 
 ---
 
-## 11. Plant Page Content Rules
-
-Order: facts, varieties (if any), how to grow, what it gives, cautions, good
-neighbours, bad neighbours, traditional use (if any), review line.
+## 10. Plant Page Content Rules
+Order on every plant page:
+1. Facts (light, water, soil, spacing, harvest, habit)
+2. Where it fits in Nigeria (state chips + nigeriaNote)
+3. Varieties you can plant
+4. How to grow it
+5. What it gives
+6. Effects and cautions
+7. Good neighbours
+8. Bad neighbours
+9. Traditional use (if any)
+10. Review date and corrections invite
 
 Traditional use must be labelled, visually separate, recorded practice, and
 explicitly not treatment advice.
 
 ---
 
-## 12. Plain-Language Standard
-
+## 11. Plain-Language Standard
 Short sentences. Common words. Explain a technical term the first time it
 appears. Keep safety warnings sharp. Keep Latin names.
 
@@ -239,18 +234,7 @@ appears. Keep safety warnings sharp. Keep Latin names.
 
 ---
 
-## 13. Python Sourcing Layer
-
-`scripts/validate_crops.py` is the authoritative JSON gate. Numeric claims
-need `sourceIds`. Banned actives appear only as warnings. Farmer practices
-need consent. Review dates must be current. Every record needs `openQuestions`.
-
-Regenerate HTML with `python scripts/build_page.py`. Never hand-edit `web/`.
-
----
-
-## 14. Design System
-
+## 12. Design System
 Colours, fonts, and easing live in the `@theme` block of `app/globals.css`.
 Components use token names (`bg-paper`, `text-ink`, `text-clay`, `bg-moss`),
 not raw hex.
@@ -261,43 +245,39 @@ copy onto every card.
 
 ---
 
-## 15. Accessibility
-
+## 13. Accessibility
 Keyboard reach, visible focus, labelled controls, `aria-live` on search
 counts, no information by colour alone, reduced motion respected.
+`scroll-reset.tsx` ensures every route change starts at the top, which is
+also an accessibility requirement for screen-reader and keyboard users.
 
 ---
 
-## 16. Commands
-
+## 14. Commands
 ```powershell
 npm install
 npm run dev
 npm run build
 npm run typecheck
-python scripts\validate_crops.py
-python scripts\build_page.py
-python scripts\audit_crops.py
 ```
 
-CI runs validate, typecheck, and build on every pull request.
+CI runs typecheck and build on every pull request.
 
 ---
 
-## 17. Adding More Plants Later
-
+## 15. Adding More Plants
 1. Add `lib/plants/<slug>.ts` exporting a `Plant`.
-2. Register it in `lib/plants/index.ts`.
-3. If it is a sourced Nigerian crop, also add `data/crops/<id>.json` and keep
-   facts aligned. The site never reads the JSON; `validate_crops.py` is its
-   only consumer.
-4. Run typecheck, validator, and build.
+2. Register it in `lib/plants/index.ts` (import + array entry).
+3. Drop 1–6 images into `public/images/plants/<slug>/` named `1.jpg` ... `6.jpg`.
+4. Run `npm run typecheck` and `npm run build`.
 5. Check the plant page, search, companion links, and language.
 
+The completeness gate will reject the build if any field is missing or any
+state slug is unknown.
+
 ---
 
-## 18. Testing and Verification
-
+## 16. Testing and Verification
 | Check | Expected |
 |---|---|
 | First visit | Dark mode |
@@ -308,81 +288,79 @@ CI runs validate, typecheck, and build on every pull request.
 | Valid slug | Plant page |
 | Invalid slug | 404 |
 | Traditional use | Only when present; not medical advice |
-| Completeness assert | Duplicate slug, empty required section, unmapped category, unresolvable state slug, or bad `reviewedAt` fails the build |
-| /states|37 cards grouped in six zones|
-| /states/[slug]|Climate, soil, planting window, water + crops that grow there|
-| Plant varieties|NASC-released / Landrace / Introduced label beside the name, description below, Source line under it. Section hidden entirely when a plant has no varieties |
-| Plant with no Nigerian coverage|Honest note, no empty chip row (e.g. lavender)|
-| Plant images|Skeleton while loading; error card with retry on failure; every image has alt text (record `alt`, or the plant-name fallback) |
-| Hero pager|Rotates through the full index; pauses on hover; static under reduced motion|
-| Inline SVG grep|Get-ChildItem -Recurse -Include *.tsx app,components \| Select-String "<svg"  returns zero|
-| CI | Validator, typecheck, build |
-| Route navigation | Page loads at top (scroll position reset via `components/scroll-reset.tsx`) |
-
+| Completeness assert | Duplicate slug or empty section fails the build |
+| `/states` | 37 cards grouped in six zones |
+| `/states/[slug]` | Climate, soil, planting window, water + crops that grow there |
+| Plant varieties | NASC-released / Landrace / Introduced badge + source line |
+| Plant with no Nigerian coverage | Honest note, no empty chip row (e.g. lavender) |
+| Plant images | Skeleton while loading; error card with retry on failure |
+| Hero pager | Rotates through the full index; pauses on hover; static under reduced motion |
+| Route navigation | Every page starts at the top (scroll reset) |
+| Inline SVG grep | `Get-ChildItem -Recurse -Include *.tsx app,components \| Select-String "<svg"` returns zero |
+| CI | Typecheck + build |
 
 ---
 
-## 19. Pending Items
+## 17. Pending Items
+| Item | Notes |
+|---|---|
+| More plants in reviewed batches of five | Next candidates: waterleaf variants, ugba/ukwa, uziza, garden-egg variants, additional leafy greens |
+| URL-scheme hardening in the validator | Reject `javascript:`, `data:`, `file:` in image `src` |
+| Python unit tests for the validator | Later |
+| Farmer interviews | Only with consent; never invent quotes |
+| CDN migration for images | Trigger: >200 images or >50 MB in `public/images` |
+| `/learn/words` glossary | Deferred; explain terms inline first |
+| Open Graph images per plant | Later |
 
-| Item|Notes|
-| ---|---|
-| More plants in reviewed batches|Done this batch: cocoyam, tiger nut, African locust bean (dawadawa/iru recorded as one entry with the tree), Roselle (Zobo). Next candidates: moringa, acha (fonio), sesame (beniseed), groundnut|
-| Image weight|Fluted-pumpkin and rosemary leads compressed (4.6 MB → 387 KB; AVIF mislabel → 301 KB real JPEG). Remaining files sit near or under the 200 KB target|
-| URL-scheme hardening in the validator|Reject javascript:, data:, file:|
-| Python unit tests for the validator|Later|
-| Per-route Open Graph images|Root card covers every route; per-plant cards are later|
-| Farmer interviews|Only with consent; never invent quotes|
-| GRO 112-crop migration|Batches of 10, worst-sourced first, after the pilot plants hold|
-| CDN migration for images|Trigger: >200 images or >50 MB in public/images|
 Done and no longer pending: theme toggle in the navbar, `/plants`,
-`/plants/[slug]`, plain-language pass (all initial plants), `/states` +
-`/states/[slug]`,
-state chips on plant pages, variety rendering on plant pages, category grouping + filters,
-climate filter chips on `/plants`,
-plant batch: cocoyam, tiger nut, African locust bean (dawadawa/iru as one merged entry), Roselle (Zobo),
-`/about` (with contact block awaiting details),
-sitemap.xml and a generated Open Graph card (`app/opengraph-image.tsx`; `NEXT_PUBLIC_SITE_URL` must be set at deploy),
-alt-text fallback on every image (record `alt` or plant-name default),
-CI (`.github/workflows/ci.yml`: validate, typecheck, build),
-single search surface on `/plants`, hero crossfade pager from the full index,
-local plant images with loading/error states, lucide-react icon migration
-(verified: zero inline SVGs), `app/error.tsx` + `app/not-found.tsx`,
-UI State Playbook (empty, loading, error, no-results, slow-network adopted),
-scroll-reset on route change, spices & aromatics category, legumes category,
-fruits & trees category, bulb vegetables category, roots & tubers expansion,
-Nigerian kitchen staples batch (waterleaf, scent leaf, garden egg, plantain, bitter leaf).
+`/plants/[slug]`, `/about`, `/corrections`, `/learn`, `/states`,
+`/states/[slug]`, `/sitemap.xml`, CI, plain-language pass, varieties + state
+chips on plant pages, category grouping + filters, single search surface on
+`/plants`, hero crossfade pager from the full index, local plant images with
+loading/error states, lucide-react icon migration (verified: zero inline
+SVGs), `app/error.tsx` + `app/not-found.tsx`, UI State Playbook (empty,
+loading, error, no-results, slow-network adopted), scroll-reset on route
+change, all nine categories (herbs, leafy vegetables, fruiting vegetables,
+cereals & grains, roots & tubers, fruits & trees, bulb vegetables, legumes,
+spices & aromatics).
 
 ---
 
-## 20. Key Decisions Log
-
+## 18. Key Decisions Log
 | Decision | Reason |
 |---|---|
 | Dark default | Product identity |
 | Canonical reader data in `lib/plants/index.ts` | Prevents a duplicate module |
-| JSON is editor/provenance, not a second frontend | Stops ugu drift without rewriting every plant |
-| Traditional use is its own type | Stops it becoming a “benefit” |
+| Traditional use is its own type | Stops it becoming a "benefit" |
 | No invented citations | Trust is the product |
 | No market or yield promises on the site | The guide is not a sales sheet |
-| CI runs the Python validator | Local honour system is not a gate |
-| Nigerian-first scope, global later|Depth in one country before breadth; expand country by country|
-| One search surface on  /plants|Two search areas split one job; home points to /plants|
-| Local images, CDN deferred|Full control, offline, free until ~200 images or ~50 MB|
-| lucide-react, no inline SVGs|Consistent stroke, tree-shakable, typed|
-| Hero pager with daily seeded shuffle|Hydration-safe, no setState-in-effect, every plant gets hero exposure|
-| UI State Playbook: adopt 5 of 10|Empty, loading, error, no-results, slow-network are reachable; the rest are deferred with named triggers|
-| Spices & aromatics as separate category|Rhizomes like ginger/turmeric are distinct from herbs and roots|
-| Legumes as separate category|Nitrogen-fixing pulses have unique agronomy and storage needs|
-| Fruits & trees for perennial crops|Plantain and ogbono are long-cycle tree/herb crops, not annual veggies|
-| Bulb vegetables for alliums|Onion/garlic share specific curing/storage rules unlike root tubers|
-| Scroll reset on every route change|Client-side nav preserves scroll by default; explicit reset prevents mid-page starts|
+| CI runs typecheck + build | Local honour system is not a gate |
+| Nigerian-first scope, global later | Depth in one country before breadth; expand country by country |
+| One search surface on `/plants` | Two search areas split one job; home points to `/plants` |
+| Local images, CDN deferred | Full control, offline, free until ~200 images or ~50 MB |
+| lucide-react, no inline SVGs | Consistent stroke, tree-shakable, typed |
+| Hero pager with daily seeded shuffle | Hydration-safe, no setState-in-effect, every plant gets hero exposure |
+| UI State Playbook: adopt 5 of 10 | Empty, loading, error, no-results, slow-network are reachable; the rest are deferred with named triggers |
+| Spices & aromatics as separate category | Rhizomes like ginger/turmeric are distinct from herbs and roots |
+| Legumes as separate category | Nitrogen-fixing pulses have unique agronomy and storage needs |
+| Fruits & trees for perennial crops | Plantain, ogbono, locust bean are long-cycle tree/herb crops, not annual veggies |
+| Bulb vegetables for alliums | Onion shares specific curing/storage rules unlike root tubers |
+| Scroll reset on every route change | Client-side nav preserves scroll by default; explicit reset prevents mid-page starts |
+| Images are src-only in records | Alt is generated centrally from the plant name; avoids 198 duplicate alt strings |
+| About page uses derived counts | `plantCount`, `categoryCount`, `stateCount`, `varietyCount` are computed from records, not typed by hand |
+| Single peppers page with four variety blocks | Peppers share soil/water/pest profiles; separating them duplicates growing advice |
 
 ---
 
-## 21. Known Issues
-
+## 19. Known Issues
 | Issue | Impact | Fix direction |
 |---|---|---|
-| Crop JSON exists only for ugu|Source chips appear nowhere on the site; the JSON is an editorial layer, validated by CI|Add JSON records only when real sources exist; they are never read by the site|
-| State planting windows are indicative|Sowing dates drift year to year|Pages already say to check the current NiMet forecast. The NiMet/FAO/NAERLS attribution now states plainly that the summaries are not independently verified; upgrade to sourced records per state only when the original documents are actually checked|
-| Index is 33 plants across 9 categories | Coverage is broad but depth per crop varies | Continue reviewed batches with honest variety/state data |
+| Index is 33 plants across 9 categories | Coverage is broad but depth per crop varies | Continue batches of 5 with honest variety/state data |
+| State planting windows are indicative | Sowing dates drift year to year | Pages already say to check the current NiMet forecast |
+| Some plant records have no traditional-use block | By design; no invented claims | Add only when there is a recorded practice |
+| Some plants have no state coverage yet | Honest gap, not a padded row | Add states only when the crop is reliably grown there |
+| Lavender has no reliable Nigerian coverage | Recorded honestly as a container experiment | Keep the honest note; do not pad |
+```
+
+---
+
